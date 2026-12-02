@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793681252056,
+            "lastSyncTime": 1795699312148,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\收菜助力一条龙.json",
             "savedViewport": {
-                "x": -9528,
-                "y": -1866,
-                "zoom": 0.99
+                "x": -17132,
+                "y": -4643,
+                "zoom": 1.66
             },
             "filename": "收菜助力一条龙",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_关闭弹窗_收菜助力一条龙": {
@@ -256,6 +256,7 @@
         "action": {
             "type": "Click"
         },
+        "post_delay": 1500,
         "next": [
             "关闭弹窗并准备退出界面"
         ],
@@ -561,6 +562,7 @@
         "action": {
             "type": "Click"
         },
+        "post_delay": 1500,
         "next": [
             "点击一键帮助"
         ],

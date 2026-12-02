@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792652802210,
+            "lastSyncTime": 1796040569136,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\挑战主线（仅一关）.json",
             "savedViewport": {
-                "x": -5575,
-                "y": -1016,
-                "zoom": 1.57
+                "x": -1753,
+                "y": -180,
+                "zoom": 1.05
             },
             "filename": "挑战主线（仅一关）",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_anchor_下一队_挑战主线（仅一关）": {
@@ -94,6 +94,26 @@
             }
         }
     },
+    "下一章_终": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "下一章.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 3871,
+                "y": 1010
+            }
+        }
+    },
     "合分节点_主线": {
         "next": [
             "进入下一关",
@@ -116,7 +136,15 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -40,
+                    30,
+                    0,
+                    0
+                ]
+            }
         },
         "post_delay": 1000,
         "timeout": 2000,
@@ -294,26 +322,6 @@
             "position": {
                 "x": 3090,
                 "y": 750
-            }
-        }
-    },
-    "下一章_终": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "下一章.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 5000,
-        "$__mpe_code": {
-            "position": {
-                "x": 3871,
-                "y": 1010
             }
         }
     }

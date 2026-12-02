@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793511311339,
+            "lastSyncTime": 1796132312072,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\快速巡逻.json",
             "savedViewport": {
-                "x": -694,
-                "y": -441,
-                "zoom": 0.94
+                "x": -1236,
+                "y": -66,
+                "zoom": 1
             },
             "filename": "快速巡逻",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_关闭弹窗两次_快速巡逻": {
@@ -58,7 +58,15 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -40,
+                    30,
+                    0,
+                    0
+                ]
+            }
         },
         "timeout": 2000,
         "next": [
@@ -86,7 +94,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 500,
+        "post_delay": 1000,
         "timeout": 2000,
         "next": [
             "[JumpBack]领取快速巡逻奖励_0钻",
@@ -116,7 +124,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 500,
+        "post_delay": 1000,
         "next": [
             "快速巡逻"
         ],

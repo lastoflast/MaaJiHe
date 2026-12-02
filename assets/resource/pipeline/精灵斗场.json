@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795241244943,
+            "lastSyncTime": 1796039648809,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\精灵斗场.json",
             "savedViewport": {
-                "x": 248,
-                "y": 149,
+                "x": 109,
+                "y": -65,
                 "zoom": 0.99
             },
             "filename": "精灵斗场",
@@ -96,8 +96,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1351,
-                "y": 951
+                "x": 530,
+                "y": 632
             }
         }
     },
@@ -113,7 +113,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 1000,
+        "post_delay": 2000,
         "next": [
             "自动上阵中",
             "设置自动上阵",
@@ -227,8 +227,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 785,
-                "y": 289
+                "x": 789,
+                "y": 290
             }
         }
     },
@@ -335,8 +335,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 0,
-        "timeout": 1000,
+        "post_delay": 1000,
         "next": [
             "确定退出"
         ],

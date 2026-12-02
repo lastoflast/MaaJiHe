@@ -3,44 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795241904191,
+            "lastSyncTime": 1795241971571,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\竞技场一条龙.json",
             "savedViewport": {
-                "x": -478,
-                "y": -40,
-                "zoom": 1.5
+                "x": -387,
+                "y": 343,
+                "zoom": 0.99
             },
             "filename": "竞技场一条龙",
             "version": "v2.1.1"
-        }
-    },
-    "场内识别券数量_文字": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": "[Anchor]挑战竞技场",
-                "roi_offset": [
-                    12,
-                    30,
-                    -12,
-                    -8
-                ],
-                "expected": [
-                    "^[0OoQ]$"
-                ]
-            }
-        },
-        "next": [
-            "[JumpBack]检查竞技场宝箱",
-            "退出界面"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1330,
-                "y": -130
-            }
         }
     },
     "$__mpe_anchor_挑战竞技场_竞技场一条龙": {
@@ -432,7 +405,8 @@
             "param": {
                 "template": [
                     "竞技场.png"
-                ]
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -504,6 +478,33 @@
             "position": {
                 "x": 2350,
                 "y": 289
+            }
+        }
+    },
+    "场内识别券数量_文字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "[Anchor]挑战竞技场",
+                "roi_offset": [
+                    12,
+                    30,
+                    -12,
+                    -8
+                ],
+                "expected": [
+                    "^[0OoQ]$"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]检查竞技场宝箱",
+            "退出界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1330,
+                "y": -130
             }
         }
     }

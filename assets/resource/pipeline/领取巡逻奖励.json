@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792209066865,
+            "lastSyncTime": 1796041707722,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\领取巡逻奖励.json",
             "savedViewport": {
-                "x": -982,
-                "y": 145,
+                "x": -934,
+                "y": 20,
                 "zoom": 0.94
             },
             "filename": "领取巡逻奖励",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_关闭弹窗_领取巡逻奖励": {
@@ -50,7 +50,15 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -40,
+                    30,
+                    0,
+                    0
+                ]
+            }
         },
         "timeout": 2000,
         "next": [
