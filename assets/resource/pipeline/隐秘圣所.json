@@ -3,24 +3,53 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796043176420,
+            "lastSyncTime": 1797249278107,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\隐秘圣所.json",
             "savedViewport": {
-                "x": -3444,
-                "y": -403,
-                "zoom": 0.8
+                "x": -3374,
+                "y": -240,
+                "zoom": 0.79
             },
             "filename": "隐秘圣所",
             "version": "v2.1.1"
         }
     },
+    "提示用户今日已手动扫荡": {
+        "focus": {
+            "Node.Recognition.Succeeded": "今日已扫荡，无法再次挑战"
+        },
+        "next": [
+            "退出界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4450,
+                "y": 1463
+            }
+        }
+    },
+    "中继节点_隐秘圣所": {
+        "timeout": 2000,
+        "next": [
+            "识别怪物层_水平方向"
+        ],
+        "on_error": [
+            "提示用户今日已手动扫荡"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3943,
+                "y": 1190
+            }
+        }
+    },
     "$__mpe_external_关闭弹窗_隐秘圣所": {
         "$__mpe_code": {
             "position": {
-                "x": 3430,
-                "y": 709
+                "x": 3431,
+                "y": 750
             }
         }
     },
@@ -43,8 +72,8 @@
     "$__mpe_external_领取奖励两次_隐秘圣所": {
         "$__mpe_code": {
             "position": {
-                "x": 4441,
-                "y": 343
+                "x": 4949,
+                "y": 344
             },
             "extra_positions": [
                 {
@@ -54,22 +83,16 @@
             ]
         }
     },
-    "$__mpe_sticker_便签_隐秘圣所": {
-        "$__mpe_code": {
-            "position": {
-                "x": 5985,
-                "y": 863
-            },
-            "content": "识别率0.5左右",
-            "color": "yellow",
-            "width": 200,
-            "height": 160
-        }
-    },
     "一键上阵_隐秘圣所": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "一键上阵.png"
                 ]
@@ -86,6 +109,53 @@
             "position": {
                 "x": 4709,
                 "y": 1070
+            }
+        }
+    },
+    "上次通关满10关": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "提示弹窗_隐秘圣所",
+                "roi_offset": [
+                    -200,
+                    160,
+                    68,
+                    -5
+                ],
+                "expected": [
+                    "10"
+                ]
+            }
+        },
+        "timeout": 2000,
+        "next": [
+            "[JumpBack]确认扫荡_隐秘圣所"
+        ],
+        "on_error": [
+            "退出界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4446,
+                "y": 344
+            }
+        }
+    },
+    "不满10关则重新挑战": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "提示弹窗_隐秘圣所"
+            }
+        },
+        "next": [
+            "挑战下一层_隐秘圣所"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4445,
+                "y": 533
             }
         }
     },
@@ -204,6 +274,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    700,
+                    360,
+                    600
+                ],
                 "template": [
                     "隐秘圣所/战斗.png"
                 ]
@@ -217,8 +293,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4449,
-                "y": 1071
+                "x": 4450,
+                "y": 1089
             }
         }
     },
@@ -236,8 +312,8 @@
         },
         "repeat": 2,
         "repeat_delay": 200,
-        "post_delay": 1500,
-        "timeout": 2000,
+        "post_delay": 2000,
+        "timeout": 5000,
         "focus": "",
         "next": [
             "选择神话buff",
@@ -266,12 +342,9 @@
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
+        "post_delay": 1500,
         "next": [
-            "[JumpBack]确认扫荡_隐秘圣所"
-        ],
-        "on_error": [
-            "退出界面"
+            "提示弹窗_隐秘圣所"
         ],
         "$__mpe_code": {
             "position": {
@@ -281,7 +354,7 @@
         }
     },
     "挑战下一层_隐秘圣所": {
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "识别怪物层_竖直方向"
         ],
@@ -295,9 +368,32 @@
             }
         }
     },
+    "提示弹窗_隐秘圣所": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "关闭.png"
+                ]
+            }
+        },
+        "timeout": 1000,
+        "next": [
+            "上次通关满10关"
+        ],
+        "on_error": [
+            "不满10关则重新挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4190,
+                "y": 345
+            }
+        }
+    },
     "无上阵英雄_隐秘圣所": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -305,12 +401,12 @@
                     720,
                     600
                 ],
-                "expected": [
-                    "无上阵英雄"
-                ]
+                "template": [
+                    "无上阵英雄.png"
+                ],
+                "green_mask": true
             }
         },
-        "timeout": 2000,
         "focus": {
             "Node.Recognition.Succeeded": "隐秘圣所挑战失败"
         },
@@ -325,6 +421,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    960,
+                    360,
+                    600
+                ],
                 "template": [
                     "隐秘圣所/替换buff.png"
                 ]
@@ -407,13 +509,14 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "冒险.png"
+                    "冒险/冒险.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 1000,
         "timeout": 2000,
         "next": [
             "进入隐秘圣所"
@@ -462,6 +565,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    720,
+                    360,
+                    600
+                ],
                 "template": [
                     "隐秘圣所/确认选择buff.png"
                 ]
@@ -498,8 +607,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4190,
-                "y": 342
+                "x": 4701,
+                "y": 344
             }
         }
     },
@@ -507,6 +616,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    700,
+                    360,
+                    600
+                ],
                 "template": [
                     "隐秘圣所/碾压.png"
                 ]
@@ -515,11 +630,12 @@
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]领取奖励两次"
         ],
         "on_error": [
+            "选择神话buff",
             "选择传说buff",
             "选择精英buff"
         ],
@@ -534,7 +650,6 @@
         "max_hit": 500,
         "pre_delay": 2500,
         "post_delay": 2500,
-        "timeout": 2000,
         "next": [
             "打通一层_隐秘圣所",
             "再次挑战_隐秘圣所",
@@ -567,9 +682,13 @@
         },
         "post_delay": 500,
         "timeout": 2000,
+        "focus": "",
         "next": [
             "碾压_隐秘圣所",
             "战斗_隐秘圣所"
+        ],
+        "on_error": [
+            "提示用户今日已手动扫荡"
         ],
         "$__mpe_code": {
             "position": {
@@ -602,7 +721,7 @@
             "战斗_隐秘圣所"
         ],
         "on_error": [
-            "识别怪物层_水平方向"
+            "中继节点_隐秘圣所"
         ],
         "$__mpe_code": {
             "position": {
@@ -615,6 +734,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    0,
+                    960,
+                    360,
+                    600
+                ],
                 "template": [
                     "隐秘圣所/跳过.png"
                 ]
@@ -635,16 +760,16 @@
     },
     "进入隐秘圣所": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
                     400,
                     360,
-                    700
+                    600
                 ],
-                "expected": [
-                    "隐秘圣所"
+                "template": [
+                    "冒险/隐秘圣所.png"
                 ]
             }
         },
@@ -684,14 +809,13 @@
             "param": {
                 "roi": [
                     0,
-                    0,
+                    120,
                     720,
-                    720
+                    600
                 ],
                 "template": [
                     "隐秘圣所/传说buff.png"
-                ],
-                "order_by": "Random"
+                ]
             }
         },
         "action": {
@@ -717,14 +841,13 @@
             "param": {
                 "roi": [
                     0,
-                    0,
+                    120,
                     720,
-                    720
+                    600
                 ],
                 "template": [
                     "隐秘圣所/神话buff.png"
-                ],
-                "order_by": "Random"
+                ]
             }
         },
         "action": {
@@ -750,14 +873,13 @@
             "param": {
                 "roi": [
                     0,
-                    0,
+                    120,
                     720,
-                    720
+                    600
                 ],
                 "template": [
                     "隐秘圣所/精英buff.png"
-                ],
-                "order_by": "Random"
+                ]
             }
         },
         "action": {

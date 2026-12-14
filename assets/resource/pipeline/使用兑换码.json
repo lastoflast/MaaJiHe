@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793595982417,
+            "lastSyncTime": 1797239949789,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\使用兑换码.json",
             "savedViewport": {
-                "x": -81,
-                "y": 21,
-                "zoom": 0.94
+                "x": -416,
+                "y": 184,
+                "zoom": 1.25
             },
             "filename": "使用兑换码",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_停止当前任务_使用兑换码": {
@@ -106,7 +106,7 @@
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]领取奖励两次",
             "[JumpBack]兑换失败",
@@ -285,8 +285,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1070,
-                "y": 30
+                "x": 1069,
+                "y": 32
             }
         }
     },

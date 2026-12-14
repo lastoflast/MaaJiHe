@@ -3,37 +3,38 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792585608441,
+            "lastSyncTime": 1797239633754,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\战队大厅升级荣誉.json",
             "savedViewport": {
-                "x": -1856,
-                "y": 30,
-                "zoom": 0.94
+                "x": -1794,
+                "y": 38,
+                "zoom": 0.99
             },
             "filename": "战队大厅升级荣誉",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_退出界面_战队大厅升级荣誉": {
         "$__mpe_code": {
             "position": {
-                "x": 4242,
-                "y": 823
+                "x": 3691,
+                "y": 465
             }
         }
     },
-    "$__mpe_sticker_便签_战队大厅升级荣誉": {
+    "中继节点_战队大厅": {
+        "next": [
+            "升级3次",
+            "提升3秒",
+            "进阶1次"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 3962,
-                "y": 602
-            },
-            "content": "存在未知bug",
-            "color": "yellow",
-            "width": 200,
-            "height": 160
+                "x": 2890,
+                "y": 366
+            }
         }
     },
     "升级3次": {
@@ -41,7 +42,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "升1级.png"
+                    "大厅/升1级.png"
                 ]
             }
         },
@@ -50,17 +51,36 @@
         },
         "repeat": 3,
         "repeat_delay": 200,
-        "timeout": 2000,
+        "timeout": 1000,
         "next": [
-            "白银勋章不足"
+            "金币或勋章不足"
         ],
         "on_error": [
             "中继节点_战队大厅"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3426,
-                "y": 362
+                "x": 3149,
+                "y": 366
+            }
+        }
+    },
+    "定位弹窗_战队大厅": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "大厅/宝物收集_定位.png"
+                ]
+            }
+        },
+        "next": [
+            "中继节点_战队大厅"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2630,
+                "y": 364
             }
         }
     },
@@ -69,7 +89,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "提升.png"
+                    "大厅/提升.png"
                 ]
             }
         },
@@ -79,17 +99,17 @@
                 "duration": 3000
             }
         },
-        "timeout": 2000,
+        "timeout": 1000,
         "next": [
-            "白银勋章不足"
+            "金币或勋章不足"
         ],
         "on_error": [
             "中继节点_战队大厅"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3689,
-                "y": 488
+                "x": 3150,
+                "y": 730
             }
         }
     },
@@ -105,10 +125,10 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 500,
+        "post_delay": 1000,
         "timeout": 2000,
         "next": [
-            "中继节点_战队大厅"
+            "定位弹窗_战队大厅"
         ],
         "$__mpe_code": {
             "position": {
@@ -141,154 +161,63 @@
             }
         }
     },
-    "白银勋章不足": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    350,
-                    720,
-                    600
-                ],
-                "expected": [
-                    "白银勋章不足"
-                ]
-            }
-        },
-        "next": [
-            "退出界面"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3955,
-                "y": 364
-            }
-        }
-    },
-    "识别白银勋章数量": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "0章.png"
-                ],
-                "green_mask": true,
-                "threshold": [
-                    0.85
-                ]
-            }
-        },
-        "inverse": true,
-        "timeout": 2000,
-        "next": [
-            "识别黄金勋章状态"
-        ],
-        "on_error": [
-            "进阶1次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2890,
-                "y": 361
-            }
-        }
-    },
-    "识别黄金勋章状态": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "黄金勋章.png"
-                ],
-                "threshold": [
-                    0.8
-                ]
-            }
-        },
-        "inverse": true,
-        "timeout": 2000,
-        "next": [
-            "升级3次",
-            "提升3秒"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3157,
-                "y": 363
-            }
-        }
-    },
     "进阶1次": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
                     1000,
                     720,
-                    600
+                    700
                 ],
-                "expected": [
-                    "进阶"
+                "template": [
+                    "大厅/进阶.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
+        "timeout": 1000,
         "focus": "",
         "next": [
-            "黄金勋章不足"
+            "金币或勋章不足"
         ],
         "on_error": [
             "中继节点_战队大厅"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3158,
-                "y": 771
+                "x": 3150,
+                "y": 1069
             }
         }
     },
-    "黄金勋章不足": {
+    "金币或勋章不足": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
-                "roi": [
+                "roi": "定位弹窗_战队大厅",
+                "roi_offset": [
+                    102,
                     0,
-                    350,
-                    720,
-                    600
+                    374,
+                    0
                 ],
-                "expected": [
-                    "黄金勋章不足"
+                "template": [
+                    "大厅/道具不足弹窗黑边.png"
                 ]
             }
         },
+        "inverse": true,
         "next": [
             "退出界面"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3428,
-                "y": 773
-            }
-        }
-    },
-    "中继节点_战队大厅": {
-        "timeout": 2000,
-        "next": [
-            "识别白银勋章数量"
-        ],
-        "on_error": [
-            "退出界面"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2629,
-                "y": 364
+                "x": 3407,
+                "y": 367
             }
         }
     }

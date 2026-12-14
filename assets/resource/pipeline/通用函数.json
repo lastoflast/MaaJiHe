@@ -3,31 +3,31 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793597983582,
+            "lastSyncTime": 1797250744837,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\通用函数.json",
             "savedViewport": {
-                "x": -209,
-                "y": 667,
-                "zoom": 0.6
+                "x": -386,
+                "y": 390,
+                "zoom": 0.8
             },
             "filename": "通用函数",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_group_试炼之地_通用函数": {
         "$__mpe_code": {
             "position": {
-                "x": 682,
-                "y": -557
+                "x": 614,
+                "y": -435
             },
             "color": "blue",
             "childrenLabels": [
                 "准备免费扫荡",
                 "准备钻石扫荡",
                 "扫荡试炼之地",
-                "确认_橙_副本1",
+                "确认_橙_试炼之地",
                 "钻石购买次数",
                 "领取奖励_两次_副本1",
                 "领取奖励_副本1"
@@ -39,8 +39,8 @@
     "$__mpe_sticker_便签_通用函数": {
         "$__mpe_code": {
             "position": {
-                "x": 2313,
-                "y": 1043
+                "x": 2319,
+                "y": 1084
             },
             "content": "可能会同时识别到，所以延迟1秒",
             "color": "yellow",
@@ -54,8 +54,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 821,
-                "y": 1408
+                "x": 2313,
+                "y": 1434
             }
         }
     },
@@ -76,8 +76,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1721,
-                "y": 316
+                "x": 1735,
+                "y": 412
             }
         }
     },
@@ -102,8 +102,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1460,
-                "y": 314
+                "x": 1474,
+                "y": 410
             }
         }
     },
@@ -132,8 +132,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2046,
-                "y": 775
+                "x": 2049,
+                "y": 790
             }
         }
     },
@@ -141,6 +141,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    360,
+                    360,
+                    600
+                ],
                 "template": [
                     "难度-1.png"
                 ]
@@ -158,8 +164,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 711,
-                "y": -503
+                "x": 643,
+                "y": -381
             }
         }
     },
@@ -167,6 +173,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    360,
+                    360,
+                    600
+                ],
                 "template": [
                     "难度-1.png"
                 ]
@@ -184,16 +196,16 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 708,
-                "y": -103
+                "x": 640,
+                "y": 19
             }
         }
     },
     "啥也不做": {
         "$__mpe_code": {
             "position": {
-                "x": 822,
-                "y": 1277
+                "x": 2313,
+                "y": 1300
             }
         }
     },
@@ -201,6 +213,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    750,
+                    360,
+                    600
+                ],
                 "template": [
                     "免费扫荡.png"
                 ]
@@ -218,8 +236,37 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 950,
-                "y": -503
+                "x": 882,
+                "y": -381
+            }
+        }
+    },
+    "文字识别预热": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    50,
+                    50
+                ],
+                "expected": [
+                    "别识别我"
+                ]
+            }
+        },
+        "timeout": 5000,
+        "focus": {
+            "Node.Recognition.Failed": "预热中……"
+        },
+        "on_error": [
+            "结束预热"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2049,
+                "y": -79
             }
         }
     },
@@ -243,8 +290,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1727,
-                "y": 1270
+                "x": 1730,
+                "y": 1309
             }
         }
     },
@@ -266,8 +313,8 @@
         "inverse": true,
         "$__mpe_code": {
             "position": {
-                "x": 1727,
-                "y": 1430
+                "x": 1730,
+                "y": 1469
             }
         }
     },
@@ -290,15 +337,15 @@
             "type": "Click"
         },
         "post_delay": 500,
-        "timeout": 2000,
+        "timeout": 10000,
         "next": [
             "点击任意关闭",
             "点击任意关闭_反转"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1466,
-                "y": 1270
+                "x": 1469,
+                "y": 1309
             }
         }
     },
@@ -317,15 +364,21 @@
         "timeout": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 2045,
-                "y": 1263
+                "x": 2050,
+                "y": 1297
             }
         }
     },
-    "确认_橙_副本1": {
+    "确认_橙_试炼之地": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    600,
+                    360,
+                    600
+                ],
                 "template": [
                     "确定_橙.png"
                 ]
@@ -343,8 +396,19 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1192,
-                "y": -104
+                "x": 1124,
+                "y": 18
+            }
+        }
+    },
+    "结束预热": {
+        "focus": {
+            "Node.Action.Succeeded": "已预热"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2310,
+                "y": -79
             }
         }
     },
@@ -352,6 +416,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    0,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "返回.png"
                 ]
@@ -363,8 +433,35 @@
         "timeout": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 2302,
-                "y": 775
+                "x": 2305,
+                "y": 790
+            }
+        }
+    },
+    "退出界面两次": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    1000,
+                    360,
+                    600
+                ],
+                "template": [
+                    "返回.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "repeat": 2,
+        "repeat_delay": 500,
+        "$__mpe_code": {
+            "position": {
+                "x": 2579,
+                "y": 791
             }
         }
     },
@@ -372,6 +469,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    750,
+                    360,
+                    600
+                ],
                 "template": [
                     "钻石扫荡.png"
                 ]
@@ -382,15 +485,15 @@
         },
         "timeout": 2000,
         "next": [
-            "确认_橙_副本1"
+            "确认_橙_试炼之地"
         ],
         "on_error": [
             "关闭弹窗"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 950,
-                "y": -103
+                "x": 882,
+                "y": 19
             }
         }
     },
@@ -407,29 +510,35 @@
         "action": {
             "type": "Click"
         },
+        "timeout": 1000,
         "next": [
-            "领取奖励"
+            "礼包购买成功"
+        ],
+        "on_error": [
+            "领取奖励_兜底其它周期活动"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1084,
-                "y": 1232
+                "x": 2050,
+                "y": 290
             }
         }
     },
     "领取奖励": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -437,24 +546,26 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1725,
-                "y": 774
+                "x": 1730,
+                "y": 789
             }
         }
     },
     "领取奖励_两次_副本1": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -470,24 +581,26 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1191,
-                "y": -504
+                "x": 1123,
+                "y": -382
             }
         }
     },
     "领取奖励_副本1": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -502,95 +615,203 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1432,
-                "y": -503
+                "x": 1364,
+                "y": -381
             }
         }
     },
     "领取奖励_反转": {
         "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    180,
+                    300,
+                    360,
+                    600
+                ],
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "inverse": true,
+        "$__mpe_code": {
+            "position": {
+                "x": 1731,
+                "y": 984
+            }
+        }
+    },
+    "领取奖励一次": {
+        "next": [
+            "领取奖励",
+            "领取奖励_反转"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1472,
+                "y": 1090
+            }
+        }
+    },
+    "领取奖励两次": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    180,
+                    300,
+                    360,
+                    600
+                ],
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "领取奖励",
+            "领取奖励_反转"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1471,
+                "y": 788
+            }
+        }
+    },
+    "礼包购买成功": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    180,
+                    300,
+                    360,
+                    600
+                ],
+                "template": [
+                    "礼包购买成功.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.5
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2310,
+                "y": 290
+            }
+        }
+    },
+    "领取奖励_兜底其它周期活动": {
+        "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
                 "expected": [
                     "恭喜获得"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2310,
+                "y": 590
+            }
+        }
+    },
+    "关闭战斗结算再关闭首充弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "MVP_胜.png",
+                    "MVP_败.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.6
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "点击首充下方空白处关闭",
+            "点击首充下方空白处关闭_反转"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 775,
+                "y": 926
+            }
+        }
+    },
+    "点击首充下方空白处关闭": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "首充6元.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    90,
+                    0,
+                    0
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 1033,
+                "y": 924
+            }
+        }
+    },
+    "点击首充下方空白处关闭_反转": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "首充6元.png"
                 ]
             }
         },
         "inverse": true,
         "$__mpe_code": {
             "position": {
-                "x": 1726,
-                "y": 969
-            }
-        }
-    },
-    "领取奖励一次": {
-        "timeout": 2000,
-        "next": [
-            "领取奖励",
-            "领取奖励_反转"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1471,
-                "y": 1013
-            }
-        }
-    },
-    "领取奖励两次": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    150,
-                    720,
-                    600
-                ],
-                "expected": [
-                    "恭喜获得"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "timeout": 2000,
-        "next": [
-            "领取奖励",
-            "领取奖励_反转"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1471,
-                "y": 776
-            }
-        }
-    },
-    "退出界面两次": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "返回.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "repeat": 2,
-        "repeat_delay": 500,
-        "$__mpe_code": {
-            "position": {
-                "x": 2579,
-                "y": 773
+                "x": 1033,
+                "y": 1162
             }
         }
     }

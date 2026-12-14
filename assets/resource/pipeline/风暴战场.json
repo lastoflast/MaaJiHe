@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795241156540,
+            "lastSyncTime": 1797244654743,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\风暴战场.json",
             "savedViewport": {
-                "x": -3098,
-                "y": -432,
-                "zoom": 0.99
+                "x": -5931,
+                "y": -853,
+                "zoom": 1.5
             },
             "filename": "风暴战场",
             "version": "v2.1.1"
@@ -36,6 +36,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "一键上阵.png"
                 ]
@@ -120,12 +126,42 @@
             }
         }
     },
+    "滑动到武道会": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "周期比武/武道会_右.png"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": "识别武道会",
+                "duration": [
+                    100
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "识别巨龙神殿"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3810,
+                "y": 1430
+            }
+        }
+    },
     "滑动到风暴战场": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "巨龙神殿_右.png"
+                    "周期比武/巨龙神殿_右.png"
                 ]
             }
         },
@@ -152,7 +188,7 @@
     },
     "点击任意关闭_风暴战场": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     180,
@@ -160,14 +196,16 @@
                     360,
                     1000
                 ],
-                "expected": [
-                    "点击任意"
-                ]
+                "template": [
+                    "周期比武/点击任意处关闭_风暴战场.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_delay": 2000,
         "next": [
             "[Anchor]征战风暴战场"
         ],
@@ -179,6 +217,14 @@
         }
     },
     "稳定节点_风暴战场": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "周期比武/风暴战场入场券.png"
+                ]
+            }
+        },
         "anchor": "征战风暴战场",
         "timeout": 2000,
         "next": [
@@ -236,11 +282,12 @@
         "recognition": {
             "type": "OCR",
             "param": {
-                "roi": [
-                    180,
-                    720,
-                    360,
-                    800
+                "roi": "稳定节点_风暴战场",
+                "roi_offset": [
+                    82,
+                    16,
+                    -20,
+                    -28
                 ],
                 "expected": [
                     "0/5"
@@ -268,7 +315,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "巨龙神殿.png"
+                    "周期比武/巨龙神殿.png"
                 ]
             }
         },
@@ -284,12 +331,33 @@
             }
         }
     },
+    "识别武道会": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "周期比武/武道会.png"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "滑动到武道会"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3550,
+                "y": 1431
+            }
+        }
+    },
     "进入风暴战场": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "风暴战场.png"
+                    "周期比武/风暴战场.png"
                 ]
             }
         },
@@ -297,9 +365,13 @@
         "action": {
             "type": "Click"
         },
+        "post_delay": 2000,
         "timeout": 2000,
         "next": [
             "稳定节点_风暴战场"
+        ],
+        "on_error": [
+            "退出界面"
         ],
         "$__mpe_code": {
             "position": {
@@ -312,6 +384,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    0,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "返回.png"
                 ]
@@ -342,57 +420,6 @@
             "position": {
                 "x": 3277,
                 "y": 967
-            }
-        }
-    },
-    "识别武道会": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "武道会.png"
-                ]
-            }
-        },
-        "pre_delay": 0,
-        "post_delay": 0,
-        "next": [
-            "滑动到武道会"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3550,
-                "y": 1431
-            }
-        }
-    },
-    "滑动到武道会": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "武道会_右.png"
-                ]
-            }
-        },
-        "pre_delay": 0,
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": "识别武道会",
-                "duration": [
-                    100
-                ]
-            }
-        },
-        "post_delay": 500,
-        "next": [
-            "识别巨龙神殿"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 3810,
-                "y": 1430
             }
         }
     }

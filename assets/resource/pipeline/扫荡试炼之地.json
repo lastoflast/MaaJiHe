@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794457216432,
+            "lastSyncTime": 1797250860651,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\扫荡试炼之地.json",
             "savedViewport": {
-                "x": -2061,
-                "y": -292,
-                "zoom": 0.94
+                "x": -2358,
+                "y": -333,
+                "zoom": 0.79
             },
             "filename": "扫荡试炼之地",
             "version": "v2.1.1"
@@ -19,8 +19,8 @@
     "$__mpe_external_停止当前任务_扫荡试炼之地": {
         "$__mpe_code": {
             "position": {
-                "x": 3028,
-                "y": 1513
+                "x": 3029,
+                "y": 1610
             }
         }
     },
@@ -35,16 +35,16 @@
     "$__mpe_external_准备钻石扫荡_扫荡试炼之地": {
         "$__mpe_code": {
             "position": {
-                "x": 4631,
-                "y": 970
+                "x": 4630,
+                "y": 1071
             }
         }
     },
     "$__mpe_external_去竞技场_扫荡试炼之地": {
         "$__mpe_code": {
             "position": {
-                "x": 4031,
-                "y": 1450
+                "x": 4153,
+                "y": 1613
             }
         }
     },
@@ -59,8 +59,8 @@
     "$__mpe_external_退出界面_扫荡试炼之地": {
         "$__mpe_code": {
             "position": {
-                "x": 3027,
-                "y": 1393
+                "x": 3029,
+                "y": 1529
             }
         }
     },
@@ -89,13 +89,13 @@
         "post_delay": 200,
         "$__mpe_code": {
             "position": {
-                "x": 3940,
-                "y": 295
+                "x": 3896,
+                "y": 228
             }
         }
     },
     "中继节点_试炼之地": {
-        "timeout": 1000,
+        "timeout": 2000,
         "next": [
             "已达上限_试炼之地"
         ],
@@ -104,8 +104,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3510,
-                "y": 1450
+                "x": 3632,
+                "y": 1613
             }
         }
     },
@@ -113,6 +113,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    600,
+                    360,
+                    600
+                ],
                 "template": [
                     "确定_绿.png"
                 ]
@@ -126,14 +132,14 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3770,
-                "y": 1451
+                "x": 3892,
+                "y": 1614
             }
         }
     },
     "是否钻石扫荡_试炼之地": {
         "max_hit": 1,
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]进入废弃矿山_钻石扫荡",
             "[JumpBack]进入远古战场_钻石扫荡",
@@ -145,8 +151,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2760,
-                "y": 1025
+                "x": 2771,
+                "y": 1129
             }
         }
     },
@@ -154,6 +160,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    600,
+                    360,
+                    600
+                ],
                 "template": [
                     "确定_绿.png"
                 ]
@@ -178,6 +190,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    600,
+                    360,
+                    600
+                ],
                 "template": [
                     "确定_绿.png"
                 ]
@@ -193,8 +211,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4370,
-                "y": 970
+                "x": 4369,
+                "y": 1071
             }
         }
     },
@@ -203,7 +221,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "冒险.png"
+                    "冒险/冒险.png"
                 ]
             }
         },
@@ -225,7 +243,7 @@
     "进入宝石矿洞": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -233,8 +251,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "宝石矿洞"
+                "template": [
+                    "试炼之地/宝石矿洞.png"
                 ]
             }
         },
@@ -258,7 +276,7 @@
     "进入宝石矿洞_钻石扫荡": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -266,8 +284,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "宝石矿洞"
+                "template": [
+                    "试炼之地/宝石矿洞.png"
                 ]
             }
         },
@@ -283,15 +301,15 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4070,
-                "y": 971
+                "x": 4069,
+                "y": 1072
             }
         }
     },
     "进入废弃矿山": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -299,8 +317,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "废弃矿山"
+                "template": [
+                    "试炼之地/废弃矿山.png"
                 ]
             }
         },
@@ -325,7 +343,7 @@
     "进入废弃矿山_钻石扫荡": {
         "max_hit": 0,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -333,8 +351,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "前往"
+                "template": [
+                    "试炼之地/前往.png"
                 ],
                 "order_by": "Vertical"
             }
@@ -352,15 +370,15 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3030,
-                "y": 970
+                "x": 3029,
+                "y": 1071
             }
         }
     },
     "进入月光神殿": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -368,8 +386,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "月光神殿"
+                "template": [
+                    "试炼之地/月光神殿.png"
                 ]
             }
         },
@@ -393,7 +411,7 @@
     "进入月光神殿_钻石扫荡": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -401,8 +419,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "月光神殿"
+                "template": [
+                    "试炼之地/月光神殿.png"
                 ]
             }
         },
@@ -418,15 +436,15 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3810,
-                "y": 970
+                "x": 3809,
+                "y": 1071
             }
         }
     },
     "进入神秘森林": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -434,8 +452,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "神秘森林"
+                "template": [
+                    "试炼之地/神秘森林.png"
                 ]
             }
         },
@@ -459,7 +477,7 @@
     "进入神秘森林_钻石扫荡": {
         "max_hit": 0,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -467,8 +485,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "神秘森林"
+                "template": [
+                    "试炼之地/神秘森林.png"
                 ]
             }
         },
@@ -484,23 +502,23 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3550,
-                "y": 970
+                "x": 3549,
+                "y": 1071
             }
         }
     },
     "进入试炼之地": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
                     0,
                     360,
-                    700
+                    600
                 ],
-                "expected": [
-                    "试炼之地"
+                "template": [
+                    "冒险/试炼之地.png"
                 ]
             }
         },
@@ -508,6 +526,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]进入废弃矿山",
             "[JumpBack]进入远古战场",
@@ -528,7 +547,7 @@
     "进入远古战场": {
         "max_hit": 2,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -536,8 +555,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "远古战场"
+                "template": [
+                    "试炼之地/远古战场.png"
                 ]
             }
         },
@@ -561,7 +580,7 @@
     "进入远古战场_钻石扫荡": {
         "max_hit": 0,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -569,8 +588,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "远古战场"
+                "template": [
+                    "试炼之地/远古战场.png"
                 ]
             }
         },
@@ -586,8 +605,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3290,
-                "y": 970
+                "x": 3289,
+                "y": 1071
             }
         }
     }

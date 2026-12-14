@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796132312072,
+            "lastSyncTime": 1797227981129,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\快速巡逻.json",
             "savedViewport": {
-                "x": -1236,
-                "y": -66,
-                "zoom": 1
+                "x": -1276,
+                "y": -239,
+                "zoom": 0.99
             },
             "filename": "快速巡逻",
             "version": "v2.1.1"
@@ -95,7 +95,7 @@
             "type": "Click"
         },
         "post_delay": 1000,
-        "timeout": 2000,
+        "timeout": 3000,
         "next": [
             "[JumpBack]领取快速巡逻奖励_0钻",
             "[JumpBack]领取快速巡逻奖励_50钻",
@@ -140,6 +140,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    640,
+                    360,
+                    600
+                ],
                 "template": [
                     "快速巡逻/0钻.png"
                 ]
@@ -167,6 +173,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    640,
+                    360,
+                    600
+                ],
                 "template": [
                     "快速巡逻/100钻.png"
                 ]
@@ -194,6 +206,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    180,
+                    640,
+                    360,
+                    600
+                ],
                 "template": [
                     "快速巡逻/50钻.png"
                 ]

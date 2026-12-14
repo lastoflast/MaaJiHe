@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795699312148,
+            "lastSyncTime": 1797241339335,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\收菜助力一条龙.json",
             "savedViewport": {
-                "x": -17132,
-                "y": -4643,
-                "zoom": 1.66
+                "x": -8670,
+                "y": -1572,
+                "zoom": 0.99
             },
             "filename": "收菜助力一条龙",
             "version": "v2.1.1"
@@ -70,18 +70,6 @@
                 "x": 10678,
                 "y": 2240
             }
-        }
-    },
-    "$__mpe_sticker_便签_收菜助力一条龙": {
-        "$__mpe_code": {
-            "position": {
-                "x": 10236,
-                "y": 2264
-            },
-            "content": "提醒用户选择下轮奖励",
-            "color": "yellow",
-            "width": 200,
-            "height": 160
         }
     },
     "仅助力": {
@@ -154,7 +142,7 @@
     },
     "取消自动": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -162,8 +150,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "自动"
+                "template": [
+                    "自动祈愿.png"
                 ]
             }
         },
@@ -185,7 +173,7 @@
         }
     },
     "收菜助力": {
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]点击招募_收菜",
             "[JumpBack]点击商店",
@@ -293,16 +281,16 @@
     "点击先祖招募": {
         "max_hit": 1,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
                     800,
                     360,
-                    600
+                    800
                 ],
-                "expected": [
-                    "先祖招募"
+                "template": [
+                    "先祖招募.png"
                 ]
             }
         },
@@ -329,10 +317,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    0,
-                    700,
-                    720,
-                    700
+                    180,
+                    800,
+                    360,
+                    600
                 ],
                 "expected": [
                     "兑换"
@@ -422,7 +410,7 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 200,
+        "post_delay": 1500,
         "next": [
             "点击祈福神坛"
         ],
@@ -465,16 +453,16 @@
     "点击普通招募": {
         "max_hit": 1,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
                     800,
                     360,
-                    600
+                    800
                 ],
-                "expected": [
-                    "普通招募"
+                "template": [
+                    "普通招募.png"
                 ]
             }
         },
@@ -575,23 +563,22 @@
     },
     "点击祈福神坛": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
-                    700,
+                    1000,
                     360,
-                    700
+                    600
                 ],
-                "expected": [
-                    "祈福神坛"
+                "template": [
+                    "祈福神坛.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
         "next": [
             "[JumpBack]点击自行祈福",
             "[JumpBack]领取宝箱_祈福阶段",
@@ -716,16 +703,16 @@
     "点击自行祈福": {
         "max_hit": 1,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
-                    600,
+                    800,
                     360,
-                    700
+                    600
                 ],
-                "expected": [
-                    "自行祈福"
+                "template": [
+                    "自行祈福.png"
                 ]
             }
         },
@@ -815,7 +802,7 @@
     "点击选择英雄": {
         "max_hit": 1,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -823,8 +810,8 @@
                     360,
                     500
                 ],
-                "expected": [
-                    "选择英雄"
+                "template": [
+                    "选择英雄.png"
                 ]
             }
         },
@@ -844,7 +831,7 @@
     "点击领取_商店": {
         "max_hit": 1,
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -852,8 +839,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "领取"
+                "template": [
+                    "领取_小.png"
                 ]
             }
         },
@@ -962,17 +949,19 @@
     },
     "领取奖励_部落助力": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {

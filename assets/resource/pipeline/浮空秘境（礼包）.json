@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793604488523,
+            "lastSyncTime": 1797216822614,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\浮空秘境（礼包）.json",
             "savedViewport": {
-                "x": -7408,
-                "y": -1260,
-                "zoom": 1.26
+                "x": -8709,
+                "y": -1713,
+                "zoom": 1.57
             },
             "filename": "浮空秘境（礼包）",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_关闭弹窗并准备退出界面_浮空秘境（礼包）": {
@@ -21,6 +21,14 @@
             "position": {
                 "x": 6246,
                 "y": 1594
+            }
+        }
+    },
+    "$__mpe_external_退出界面_浮空秘境（礼包）": {
+        "$__mpe_code": {
+            "position": {
+                "x": 6531,
+                "y": 1390
             }
         }
     },
@@ -35,7 +43,7 @@
     "$__mpe_external_领取奖励一次_浮空秘境（礼包）": {
         "$__mpe_code": {
             "position": {
-                "x": 6539,
+                "x": 6531,
                 "y": 1210
             }
         }
@@ -70,19 +78,19 @@
             }
         }
     },
-    "点击礼包_浮空秘境": {
+    "不在购买时间内_浮空秘境": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "礼包_部落争霸.png"
+                    "周期活动/不在购买时间内.png"
+                ],
+                "threshold": [
+                    0.5
                 ]
             }
         },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 500,
+        "inverse": true,
         "timeout": 2000,
         "next": [
             "[JumpBack]上滑_浮空秘境",
@@ -92,7 +100,34 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5972,
+                "x": 5970,
+                "y": 1450
+            }
+        }
+    },
+    "点击礼包_浮空秘境": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "周期活动/周期活动礼包.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "timeout": 1000,
+        "next": [
+            "不在购买时间内_浮空秘境"
+        ],
+        "on_error": [
+            "退出界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5970,
                 "y": 1090
             }
         }
@@ -103,7 +138,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "购买体力药.png"
+                    "周期活动/购买体力药.png"
                 ],
                 "threshold": [
                     0.88
@@ -128,7 +163,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "浮空秘境.png"
+                    "周期活动/浮空秘境.png"
                 ]
             }
         },
@@ -141,14 +176,14 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5448,
+                "x": 5450,
                 "y": 1090
             }
         }
     },
     "防弹窗_浮空秘境": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -156,8 +191,9 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "备战"
+                "template": [
+                    "周期活动/备战_黄.png",
+                    "周期活动/备战_蓝.png"
                 ]
             }
         },
@@ -174,7 +210,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 5710,
-                "y": 1091
+                "y": 1090
             }
         }
     }

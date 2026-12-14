@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796039648809,
+            "lastSyncTime": 1797250021493,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\精灵斗场.json",
             "savedViewport": {
-                "x": 109,
-                "y": -65,
-                "zoom": 0.99
+                "x": 332,
+                "y": -79,
+                "zoom": 1.25
             },
             "filename": "精灵斗场",
             "version": "v2.1.1"
@@ -48,32 +48,6 @@
             }
         }
     },
-    "上阵顺序不是随机": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    360,
-                    200,
-                    360,
-                    600
-                ],
-                "expected": [
-                    "随机选择"
-                ]
-            }
-        },
-        "inverse": true,
-        "next": [
-            "打开上阵顺序下拉框"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1090,
-                "y": 590
-            }
-        }
-    },
     "关闭弹窗_精灵斗场": {
         "recognition": {
             "type": "TemplateMatch",
@@ -97,7 +71,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 530,
-                "y": 632
+                "y": 630
             }
         }
     },
@@ -153,17 +127,14 @@
     },
     "打开上阵顺序下拉框": {
         "recognition": {
-            "type": "OCR",
+            "type": "DirectHit",
             "param": {
-                "roi": [
-                    360,
-                    200,
-                    360,
-                    600
-                ],
-                "expected": [
-                    "从高到低",
-                    "从低到高"
+                "roi": "锁定上阵顺序位置",
+                "roi_offset": [
+                    305,
+                    -3,
+                    -65,
+                    4
                 ]
             }
         },
@@ -175,8 +146,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1353,
-                "y": 592
+                "x": 1310,
+                "y": 630
             }
         }
     },
@@ -205,17 +176,18 @@
     },
     "自动上阵中": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
-                    900,
+                    1000,
                     360,
                     600
                 ],
-                "expected": [
-                    "自动上阵中"
-                ]
+                "template": [
+                    "精灵斗场/上阵中.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -246,13 +218,13 @@
         },
         "post_delay": 1000,
         "next": [
-            "上阵顺序不是随机",
+            "锁定上阵顺序位置",
             "开始自动上阵"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 790,
-                "y": 590
+                "y": 630
             }
         }
     },
@@ -261,9 +233,9 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "巨龙神殿.png",
-                    "风暴战场.png",
-                    "武道会.png"
+                    "周期比武/巨龙神殿.png",
+                    "周期比武/风暴战场.png",
+                    "周期比武/武道会.png"
                 ]
             }
         },
@@ -327,6 +299,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    0,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "返回.png"
                 ]
@@ -348,7 +326,7 @@
     },
     "选择随机选择": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -356,8 +334,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "随机选择"
+                "template": [
+                    "精灵斗场/随机选择.png"
                 ]
             }
         },
@@ -369,8 +347,27 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1612,
-                "y": 594
+                "x": 1572,
+                "y": 631
+            }
+        }
+    },
+    "锁定上阵顺序位置": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "精灵斗场/按精力顺序上阵.png"
+                ]
+            }
+        },
+        "next": [
+            "打开上阵顺序下拉框"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1050,
+                "y": 630
             }
         }
     }

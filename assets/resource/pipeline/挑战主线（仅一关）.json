@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796040569136,
+            "lastSyncTime": 1797246621516,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\挑战主线（仅一关）.json",
             "savedViewport": {
-                "x": -1753,
-                "y": -180,
-                "zoom": 1.05
+                "x": -1766,
+                "y": -214,
+                "zoom": 0.99
             },
             "filename": "挑战主线（仅一关）",
             "version": "v2.1.1"
@@ -24,19 +24,19 @@
             }
         }
     },
+    "$__mpe_external_关闭战斗结算再关闭首充弹窗_挑战主线（仅一关）": {
+        "$__mpe_code": {
+            "position": {
+                "x": 3090,
+                "y": 1065
+            }
+        }
+    },
     "$__mpe_external_去竞技场_挑战主线（仅一关）": {
         "$__mpe_code": {
             "position": {
                 "x": 2311,
                 "y": 490
-            }
-        }
-    },
-    "$__mpe_external_点击任意关闭两次_挑战主线（仅一关）": {
-        "$__mpe_code": {
-            "position": {
-                "x": 3089,
-                "y": 1010
             }
         }
     },
@@ -52,6 +52,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "一键上阵.png"
                 ]
@@ -109,7 +115,7 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 3871,
+                "x": 3870,
                 "y": 1010
             }
         }
@@ -214,7 +220,7 @@
         "next": [
             "继续",
             "领取奖励_挑战主线",
-            "点击任意关闭两次",
+            "关闭战斗结算再关闭首充弹窗",
             "等待5秒_主线",
             "合分节点_主线"
         ],
@@ -248,8 +254,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3610,
-                "y": 1010
+                "x": 3609,
+                "y": 1009
             }
         }
     },
@@ -299,17 +305,19 @@
     },
     "领取奖励_挑战主线": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {

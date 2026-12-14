@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792491865326,
+            "lastSyncTime": 1796740659855,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\自动祈愿.json",
             "savedViewport": {
-                "x": -6049,
-                "y": -887,
+                "x": -6188,
+                "y": -1047,
                 "zoom": 0.99
             },
             "filename": "自动祈愿",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_确认_橙_自动祈愿": {
@@ -79,7 +79,7 @@
     },
     "勾选自动_祈愿": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -87,8 +87,8 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "自动"
+                "template": [
+                    "自动祈愿.png"
                 ]
             }
         },
@@ -101,13 +101,13 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 7051,
-                "y": 1709
+                "x": 7050,
+                "y": 1710
             }
         }
     },
     "开始祈愿": {
-        "max_hit": 5,
+        "max_hit": 8,
         "recognition": {
             "type": "TemplateMatch",
             "param": {

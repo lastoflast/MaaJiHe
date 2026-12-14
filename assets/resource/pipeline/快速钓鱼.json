@@ -3,40 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793609033995,
+            "lastSyncTime": 1797179691251,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\快速钓鱼.json",
             "savedViewport": {
-                "x": -1343,
-                "y": -1368,
+                "x": -993,
+                "y": -716,
                 "zoom": 0.79
             },
             "filename": "快速钓鱼",
-            "version": "v2.1.0"
-        }
-    },
-    "展开订单": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "钓鱼/在渔场2.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 500,
-        "next": [
-            "每日订单"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2608,
-                "y": 2310
-            }
+            "version": "v2.1.1"
         }
     },
     "$__mpe_anchor_继续自动钓鱼_快速钓鱼": {
@@ -127,6 +104,29 @@
             "position": {
                 "x": 2868,
                 "y": 1668
+            }
+        }
+    },
+    "展开订单": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "钓鱼/在渔场2.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "每日订单"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2608,
+                "y": 2310
             }
         }
     },
@@ -241,7 +241,7 @@
     },
     "检查是否在自动": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     360,
@@ -249,9 +249,10 @@
                     360,
                     800
                 ],
-                "expected": [
-                    "自动钓鱼中"
-                ]
+                "template": [
+                    "钓鱼/自动钓鱼中.png"
+                ],
+                "green_mask": true
             }
         },
         "next": [
@@ -266,7 +267,7 @@
     },
     "每日订单": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -274,9 +275,10 @@
                     360,
                     640
                 ],
-                "expected": [
-                    "每日订单"
-                ]
+                "template": [
+                    "钓鱼/每日订单.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -342,7 +344,6 @@
         }
     },
     "钓鱼循环": {
-        "timeout": 2000,
         "next": [
             "[JumpBack]打开钓鱼",
             "打开钓鱼领取订单"
@@ -356,7 +357,7 @@
     },
     "面包不足": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     180,
@@ -364,9 +365,10 @@
                     360,
                     800
                 ],
-                "expected": [
-                    "面包数量不足"
-                ]
+                "template": [
+                    "钓鱼/面包数量不足.png"
+                ],
+                "green_mask": true
             }
         },
         "timeout": 1000,
@@ -408,7 +410,7 @@
     },
     "鱼已上钩": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     180,
@@ -416,9 +418,10 @@
                     360,
                     800
                 ],
-                "expected": [
-                    "自动钓鱼结束"
-                ]
+                "template": [
+                    "钓鱼/自动钓鱼结束.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {

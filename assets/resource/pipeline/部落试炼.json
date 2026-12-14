@@ -3,51 +3,45 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793419191850,
+            "lastSyncTime": 1797243515767,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\部落试炼.json",
             "savedViewport": {
-                "x": -2570,
-                "y": -510,
-                "zoom": 1.27
+                "x": -3672,
+                "y": -539,
+                "zoom": 1.57
             },
             "filename": "部落试炼",
-            "version": "v2.1.0"
+            "version": "v2.1.1"
         }
     },
     "$__mpe_external_啥也不做_部落试炼": {
         "$__mpe_code": {
             "position": {
                 "x": 3828,
-                "y": 908
+                "y": 907
             }
         }
     },
     "$__mpe_external_退出界面_部落试炼": {
         "$__mpe_code": {
             "position": {
-                "x": 3832,
-                "y": 658
+                "x": 3830,
+                "y": 656
             }
-        }
-    },
-    "$__mpe_sticker_便签_部落试炼": {
-        "$__mpe_code": {
-            "position": {
-                "x": 3833,
-                "y": 735
-            },
-            "content": "退出两次",
-            "color": "yellow",
-            "width": 200,
-            "height": 160
         }
     },
     "一键上阵_部落试炼": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "一键上阵.png"
                 ]
@@ -123,16 +117,16 @@
             "type": "Click"
         },
         "timeout": 2000,
-        "next": [
-            "[JumpBack]退出界面"
-        ],
         "on_error": [
             "啥也不做"
+        ],
+        "next": [
+            "[JumpBack]退出界面"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 3568,
-                "y": 657
+                "y": 656
             }
         }
     },
@@ -148,7 +142,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 3309,
-                "y": 656
+                "y": 655
             }
         }
     },
@@ -177,16 +171,16 @@
     },
     "部落试炼": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
-                    200,
+                    300,
                     360,
                     600
                 ],
-                "expected": [
-                    "部落试炼"
+                "template": [
+                    "部落试炼.png"
                 ]
             }
         },

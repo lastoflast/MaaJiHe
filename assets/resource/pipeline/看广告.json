@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796053911182,
+            "lastSyncTime": 1796651892007,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\看广告.json",
             "savedViewport": {
-                "x": -3602,
-                "y": -403,
+                "x": -3886,
+                "y": -498,
                 "zoom": 0.99
             },
             "filename": "看广告",
@@ -37,6 +37,74 @@
             "position": {
                 "x": 5128,
                 "y": 972
+            }
+        }
+    },
+    "上滑浏览广告": {
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    680,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        600,
+                        1,
+                        1
+                    ]
+                ]
+            }
+        },
+        "repeat": 8,
+        "repeat_delay": 2000,
+        "post_delay": 2000,
+        "focus": "",
+        "next": [
+            "下滑浏览广告"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4430,
+                "y": 1170
+            }
+        }
+    },
+    "下滑浏览广告": {
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    600,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        680,
+                        1,
+                        1
+                    ]
+                ]
+            }
+        },
+        "repeat": 8,
+        "repeat_delay": 2000,
+        "post_delay": 2000,
+        "focus": "",
+        "next": [
+            "关闭广告"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4690,
+                "y": 1170
             }
         }
     },
@@ -98,40 +166,6 @@
             "position": {
                 "x": 4488,
                 "y": 823
-            }
-        }
-    },
-    "上滑浏览广告": {
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": [
-                    360,
-                    680,
-                    1,
-                    1
-                ],
-                "end": [
-                    [
-                        360,
-                        600,
-                        1,
-                        1
-                    ]
-                ]
-            }
-        },
-        "repeat": 8,
-        "repeat_delay": 2000,
-        "post_delay": 2000,
-        "focus": "",
-        "next": [
-            "下滑浏览广告"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4430,
-                "y": 1170
             }
         }
     },
@@ -289,40 +323,6 @@
         "$__mpe_code": {
             "position": {
                 "x": 4170,
-                "y": 1170
-            }
-        }
-    },
-    "下滑浏览广告": {
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": [
-                    360,
-                    600,
-                    1,
-                    1
-                ],
-                "end": [
-                    [
-                        360,
-                        680,
-                        1,
-                        1
-                    ]
-                ]
-            }
-        },
-        "repeat": 8,
-        "repeat_delay": 2000,
-        "post_delay": 2000,
-        "focus": "",
-        "next": [
-            "关闭广告"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4690,
                 "y": 1170
             }
         }

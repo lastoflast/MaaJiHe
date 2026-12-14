@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796041707722,
+            "lastSyncTime": 1797251382652,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\领取巡逻奖励.json",
             "savedViewport": {
-                "x": -934,
-                "y": 20,
-                "zoom": 0.94
+                "x": -4318,
+                "y": -1297,
+                "zoom": 2.5
             },
             "filename": "领取巡逻奖励",
             "version": "v2.1.1"
@@ -19,8 +19,8 @@
     "$__mpe_external_关闭弹窗_领取巡逻奖励": {
         "$__mpe_code": {
             "position": {
-                "x": 2416,
-                "y": 686
+                "x": 2171,
+                "y": 717
             }
         }
     },
@@ -74,26 +74,6 @@
             }
         }
     },
-    "没有可领取的巡逻奖励": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "没有可领取的奖励.png"
-                ]
-            }
-        },
-        "timeout": 2000,
-        "next": [
-            "关闭弹窗"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2164,
-                "y": 609
-            }
-        }
-    },
     "点击巡逻": {
         "recognition": {
             "type": "TemplateMatch",
@@ -132,8 +112,10 @@
         },
         "timeout": 2000,
         "next": [
-            "领取奖励两次",
-            "没有可领取的巡逻奖励"
+            "领取奖励两次"
+        ],
+        "on_error": [
+            "关闭弹窗"
         ],
         "$__mpe_code": {
             "position": {

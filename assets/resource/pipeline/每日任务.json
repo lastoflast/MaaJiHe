@@ -2,38 +2,33 @@
     "$__mpe_config_每日任务": {
         "$__mpe_code": {
             "prefix": "",
-            "filePath": "\\\\?\\H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\每日任务.json",
-            "lastSyncTime": 1791710438288,
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1797088732671,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\每日任务.json",
             "savedViewport": {
-                "x": -9313,
-                "y": -1320,
-                "zoom": 1.5
+                "x": -6330,
+                "y": -548,
+                "zoom": 0.94
             },
             "filename": "每日任务",
-            "version": "v2.0.1"
+            "version": "v2.1.1"
         }
     },
-    "点击菜单_任务": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "菜单.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 500,
-        "next": [
-            "点击任务"
-        ],
+    "$__mpe_external_关闭弹窗_每日任务": {
         "$__mpe_code": {
             "position": {
-                "x": 6832,
-                "y": 1150
+                "x": 7872,
+                "y": 1431
+            }
+        }
+    },
+    "$__mpe_external_领取奖励两次_每日任务": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7872,
+                "y": 1151
             }
         }
     },
@@ -49,7 +44,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 500,
+        "post_delay": 1000,
         "next": [
             "领取每日任务奖励",
             "领取宝箱_每日任务",
@@ -59,6 +54,29 @@
             "position": {
                 "x": 7091,
                 "y": 1151
+            }
+        }
+    },
+    "点击菜单_任务": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "菜单.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "点击任务"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 6832,
+                "y": 1150
             }
         }
     },
@@ -91,14 +109,6 @@
             }
         }
     },
-    "$__mpe_external_领取奖励两次_每日任务": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7872,
-                "y": 1151
-            }
-        }
-    },
     "领取每日任务奖励": {
         "recognition": {
             "type": "TemplateMatch",
@@ -122,14 +132,6 @@
             "position": {
                 "x": 7351,
                 "y": 1151
-            }
-        }
-    },
-    "$__mpe_external_关闭弹窗_每日任务": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7872,
-                "y": 1431
             }
         }
     }

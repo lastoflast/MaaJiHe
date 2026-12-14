@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795241971571,
+            "lastSyncTime": 1797236125370,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\竞技场一条龙.json",
             "savedViewport": {
-                "x": -387,
-                "y": 343,
+                "x": -1474,
+                "y": 27,
                 "zoom": 0.99
             },
             "filename": "竞技场一条龙",
@@ -19,8 +19,8 @@
     "$__mpe_anchor_挑战竞技场_竞技场一条龙": {
         "$__mpe_code": {
             "position": {
-                "x": 2604,
-                "y": 289
+                "x": 2610,
+                "y": 290
             }
         }
     },
@@ -58,6 +58,12 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
+                "roi": [
+                    360,
+                    1000,
+                    360,
+                    600
+                ],
                 "template": [
                     "一键上阵.png"
                 ]
@@ -72,7 +78,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 2354,
-                "y": 588
+                "y": 649
             }
         }
     },
@@ -96,7 +102,6 @@
                 ]
             }
         },
-        "timeout": 2000,
         "next": [
             "点击碾压",
             "点击手动挑战"
@@ -130,12 +135,37 @@
             }
         }
     },
+    "关闭弹窗_竞技场": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "关闭.png"
+                ],
+                "threshold": [
+                    0.65
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "[Anchor]挑战竞技场"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2870,
+                "y": 350
+            }
+        }
+    },
     "去竞技场": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "竞技券_上半.png"
+                    "竞技场/竞技券_上半.png"
                 ]
             }
         },
@@ -151,6 +181,60 @@
             "position": {
                 "x": 1062,
                 "y": 292
+            }
+        }
+    },
+    "场内识别券数量_文字": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": "[Anchor]挑战竞技场",
+                "roi_offset": [
+                    12,
+                    30,
+                    -12,
+                    -8
+                ],
+                "expected": [
+                    "^[0OoQ]$"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]检查竞技场宝箱",
+            "退出界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1330,
+                "y": -130
+            }
+        }
+    },
+    "对手正在保护中或参数错误": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    180,
+                    500,
+                    360,
+                    600
+                ],
+                "template": [
+                    "竞技场/对手正在保护中.png",
+                    "竞技场/参数错误.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "next": [
+            "关闭弹窗_竞技场"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2610,
+                "y": 340
             }
         }
     },
@@ -172,7 +256,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 2614,
-                "y": 588
+                "y": 649
             }
         }
     },
@@ -204,7 +288,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "竞技场奖励.png"
+                    "竞技场/竞技场奖励.png"
                 ]
             }
         },
@@ -224,7 +308,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "竞技场已解锁宝箱.png"
+                    "竞技场/竞技场已解锁宝箱.png"
                 ]
             }
         },
@@ -243,7 +327,7 @@
     },
     "点击任意关闭_竞技场": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     180,
@@ -251,8 +335,8 @@
                     360,
                     1000
                 ],
-                "expected": [
-                    "点击任意"
+                "template": [
+                    "竞技场/点击任意处关闭_竞技场.png"
                 ]
             }
         },
@@ -265,7 +349,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 3125,
-                "y": 589
+                "y": 650
             }
         }
     },
@@ -290,7 +374,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 2090,
-                "y": 589
+                "y": 650
             }
         }
     },
@@ -299,7 +383,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "碾压.png"
+                    "竞技场/碾压.png"
                 ],
                 "order_by": "Vertical"
             }
@@ -307,8 +391,12 @@
         "action": {
             "type": "Click"
         },
+        "timeout": 2000,
         "next": [
             "领取白银勋章"
+        ],
+        "on_error": [
+            "对手正在保护中或参数错误"
         ],
         "$__mpe_code": {
             "position": {
@@ -319,7 +407,7 @@
     },
     "点击竞技场奖励_周": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -327,8 +415,8 @@
                     720,
                     600
                 ],
-                "expected": [
-                    "排名奖励"
+                "template": [
+                    "竞技场/排名奖励.png"
                 ],
                 "order_by": "Horizontal",
                 "index": 0
@@ -352,7 +440,7 @@
     },
     "点击竞技场奖励_日": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -360,8 +448,8 @@
                     720,
                     600
                 ],
-                "expected": [
-                    "排名奖励"
+                "template": [
+                    "竞技场/排名奖励.png"
                 ],
                 "order_by": "Horizontal",
                 "index": 1
@@ -395,7 +483,7 @@
         "$__mpe_code": {
             "position": {
                 "x": 2872,
-                "y": 589
+                "y": 650
             }
         }
     },
@@ -404,7 +492,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "竞技场.png"
+                    "竞技场/竞技场.png"
                 ],
                 "green_mask": true
             }
@@ -426,17 +514,19 @@
     },
     "领取奖励_副本a": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -454,17 +544,19 @@
     },
     "领取白银勋章": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    150,
-                    720,
+                    180,
+                    300,
+                    360,
                     600
                 ],
-                "expected": [
-                    "恭喜获得"
-                ]
+                "template": [
+                    "恭喜获得.png",
+                    "恭喜获得_描边.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
@@ -478,33 +570,6 @@
             "position": {
                 "x": 2350,
                 "y": 289
-            }
-        }
-    },
-    "场内识别券数量_文字": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": "[Anchor]挑战竞技场",
-                "roi_offset": [
-                    12,
-                    30,
-                    -12,
-                    -8
-                ],
-                "expected": [
-                    "^[0OoQ]$"
-                ]
-            }
-        },
-        "next": [
-            "[JumpBack]检查竞技场宝箱",
-            "退出界面"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1330,
-                "y": -130
             }
         }
     }

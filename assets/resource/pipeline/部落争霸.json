@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796046766809,
+            "lastSyncTime": 1797253307429,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "H:\\Maa Projects\\MaaJiHe\\assets\\resource\\pipeline\\部落争霸.json",
             "savedViewport": {
-                "x": -5652,
-                "y": -1219,
-                "zoom": 1.57
+                "x": -3115,
+                "y": -584,
+                "zoom": 0.99
             },
             "filename": "部落争霸",
             "version": "v2.1.1"
@@ -19,13 +19,13 @@
     "$__mpe_external_停止当前任务_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 5310,
-                "y": 640
+                "x": 3789,
+                "y": 930
             },
             "extra_positions": [
                 {
-                    "x": 4131,
-                    "y": 1574
+                    "x": 3790,
+                    "y": 1614
                 }
             ]
         }
@@ -33,59 +33,86 @@
     "$__mpe_external_关闭弹窗_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 4319,
-                "y": 769
+                "x": 4645,
+                "y": 286
             },
             "extra_positions": [
                 {
-                    "x": 4131,
-                    "y": 1509
+                    "x": 3790,
+                    "y": 1549
                 }
             ]
-        }
-    },
-    "$__mpe_external_啥也不做_部落争霸": {
-        "$__mpe_code": {
-            "position": {
-                "x": 4791,
-                "y": 150
-            }
         }
     },
     "$__mpe_external_退出界面_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 4791,
-                "y": 11
+                "x": 3790,
+                "y": 770
             }
         }
     },
     "$__mpe_external_领取免费礼包钻石_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 3950,
-                "y": 709
+                "x": 4050,
+                "y": 329
             }
         }
     },
     "$__mpe_external_领取奖励_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 5051,
-                "y": 371
+                "x": 4050,
+                "y": 411
             }
         }
     },
     "$__mpe_external_领取奖励一次_部落争霸": {
         "$__mpe_code": {
             "position": {
-                "x": 4210,
-                "y": 460
+                "x": 4310,
+                "y": 80
             }
         }
     },
-    "中继节点_部落争霸": {
+    "$__mpe_sticker_便签_部落争霸": {
+        "$__mpe_code": {
+            "position": {
+                "x": 3798,
+                "y": -186
+            },
+            "content": "礼包购买成功\n恭喜获得\n还需检查浮空秘境",
+            "color": "yellow",
+            "width": 200,
+            "height": 160
+        }
+    },
+    "不在购买时间内_部落争霸": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "周期活动/不在购买时间内.png"
+                ]
+            }
+        },
+        "inverse": true,
         "timeout": 2000,
+        "next": [
+            "[JumpBack]购买攻城令",
+            "[JumpBack]领取免费礼包钻石",
+            "关闭弹窗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3790,
+                "y": -10
+            }
+        }
+    },
+    "中继节点_攻击部落": {
+        "timeout": 5000,
         "next": [
             "消耗n个攻城令"
         ],
@@ -95,8 +122,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3871,
-                "y": 1391
+                "x": 3530,
+                "y": 1431
             }
         }
     },
@@ -117,8 +144,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4390,
-                "y": 1209
+                "x": 4049,
+                "y": 1329
             }
         }
     },
@@ -128,10 +155,9 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "捐献.png"
+                    "周期活动/捐献.png"
                 ],
-                "order_by": "Vertical",
-                "index": 0
+                "order_by": "Vertical"
             }
         },
         "action": {
@@ -139,21 +165,22 @@
         },
         "next": [
             "领取奖励",
-            "捐献剩余次数不足"
+            "捐献剩余次数不足或不在活动时间内"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4790,
-                "y": 370
+                "x": 3789,
+                "y": 410
             }
         }
     },
-    "捐献剩余次数不足": {
+    "捐献剩余次数不足或不在活动时间内": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "剩余次数不足.png"
+                    "周期活动/剩余次数不足.png",
+                    "周期活动/活动已结束或暂未开始.png"
                 ]
             }
         },
@@ -162,12 +189,12 @@
             "[JumpBack]关闭弹窗"
         ],
         "on_error": [
-            "停止当前任务"
+            "退出部落争霸"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5050,
-                "y": 451
+                "x": 4050,
+                "y": 490
             }
         }
     },
@@ -177,7 +204,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "攻击_部落争霸.png"
+                    "周期活动/攻击_部落争霸.png"
                 ]
             }
         },
@@ -185,17 +212,17 @@
             "type": "Click"
         },
         "post_delay": 2000,
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "[JumpBack]领取奖励_部落争霸"
         ],
         "on_error": [
-            "中继节点_部落争霸"
+            "中继节点_攻击部落"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3870,
-                "y": 1010
+                "x": 3529,
+                "y": 1050
             }
         }
     },
@@ -219,17 +246,18 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4130,
-                "y": 1290
+                "x": 3790,
+                "y": 1329
             }
         }
     },
     "点击建设": {
+        "max_hit": 1,
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "部落建设.png"
+                    "周期活动/部落建设.png"
                 ]
             }
         },
@@ -245,33 +273,35 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4531,
-                "y": 370
+                "x": 3530,
+                "y": 410
             }
         }
     },
     "点击礼包_部落争霸": {
+        "max_hit": 1,
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "礼包_部落争霸.png"
+                    "周期活动/周期活动礼包.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "timeout": 2000,
+        "timeout": 1000,
         "next": [
-            "[JumpBack]购买攻城令",
-            "[JumpBack]领取免费礼包钻石",
-            "关闭弹窗"
+            "不在购买时间内_部落争霸"
+        ],
+        "on_error": [
+            "退出部落争霸"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3690,
-                "y": 370
+                "x": 3530,
+                "y": -10
             }
         }
     },
@@ -288,14 +318,13 @@
             "type": "Click"
         },
         "post_delay": 2000,
-        "timeout": 2000,
         "next": [
             "领取奖励_部落争霸"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4649,
-                "y": 1209
+                "x": 4309,
+                "y": 1329
             }
         }
     },
@@ -305,7 +334,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "购买攻城令.png"
+                    "周期活动/购买攻城令.png"
                 ],
                 "threshold": [
                     0.9
@@ -320,8 +349,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3950,
-                "y": 370
+                "x": 4050,
+                "y": -10
             }
         }
     },
@@ -330,7 +359,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "部落争霸.png"
+                    "周期活动/部落争霸.png"
                 ]
             }
         },
@@ -344,29 +373,29 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3690,
-                "y": 11
+                "x": 3010,
+                "y": -10
             }
         }
     },
     "退出部落争霸": {
-        "timeout": 2000,
+        "timeout": 1000,
         "next": [
             "[JumpBack]退出界面"
         ],
         "on_error": [
-            "啥也不做"
+            "停止当前任务"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4531,
-                "y": 10
+                "x": 3530,
+                "y": 770
             }
         }
     },
     "防弹窗_部落争霸": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     0,
@@ -374,8 +403,9 @@
                     360,
                     600
                 ],
-                "expected": [
-                    "备战"
+                "template": [
+                    "周期活动/备战_黄.png",
+                    "周期活动/备战_蓝.png"
                 ]
             }
         },
@@ -385,10 +415,15 @@
         "repeat": 2,
         "repeat_delay": 500,
         "post_delay": 500,
+        "next": [
+            "[JumpBack]点击礼包_部落争霸",
+            "[JumpBack]点击建设",
+            "退出部落争霸"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 3951,
-                "y": 11
+                "x": 3270,
+                "y": -10
             }
         }
     },
@@ -397,9 +432,9 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    0,
+                    180,
                     250,
-                    720,
+                    360,
                     800
                 ],
                 "expected": [
@@ -417,8 +452,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4130,
-                "y": 1010
+                "x": 3789,
+                "y": 1050
             }
         }
     }
